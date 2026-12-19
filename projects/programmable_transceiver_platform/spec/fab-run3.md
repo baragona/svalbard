@@ -32,8 +32,8 @@ removed; `pt_pll_ring` is identical.
 - **Rebuild.** The fork's Q&A (2026-12-18) gives `rebuild_unfilled_from_v11.py`, which rebuilds the unfilled GDS
   byte-exactly from our v11 release GDS plus the tagged cell GDS, and `regenerate_filled_gds.sh` (fill, then
   `ip/stage_v13_corner_art.py`). Fill runs 4-threaded, so a re-run matches geometry exactly but not the hash
-  (fill instance order varies). Until they publish these scripts and the `run_meta.tar.gz` bundles, they are only
-  in the PDF.
+  (fill instance order varies). Published 2026-12-19 (fork PR #43, `ee7325e3`) and as assets on
+  both releases: the three scripts, `chip/manifest.json`, `run_meta.tar.gz` and their `routed.def` (hashes checked).
 
 ## Errata corrections to the fork's records
 
@@ -53,13 +53,29 @@ removed; `pt_pll_ring` is identical.
     1.06–1.21 V, at the `pt_vfloor` knee (~1.16 V), where the floor current fights the nA-level `pt_cdr` vote.
     Band 0 at SS 3.15 V tops out at 599.2 MHz (VCTRL = VREG), so use band 1 on slow dies (600 MHz at ~1.5–1.9 V).
   - pt_wired, 3.0–3.24 Gb/s (750–810 MHz): band 1 at every corner (slow dies also need the 3.50 V trim).
-  - Firmware rule: try band 0 at the target rate using the `ring_c` frequency counter. Keep it if it reaches the
-    target with VCTRL well below VREG − 0.4 V; otherwise use band 1.
+  - pt_rf host-follow: band 1 on both rings (`ring_l` for TX-ring host-follow, `ring_c` for the `host_follow`
+    mux). The band 0 rule exists only for the wired data CDR, where the nA vote OTA fights the floor.
+  - Firmware rule, implemented as `select_cdr_band()` in the fork's `tools/bringup/v11_v12_bringup.py` (PR #43):
+    try band 0 with the CDR stopped, check `freq_count_a` and VREG − VCTRL ≥ 0.40 V on ATB1, else band 1. At SS
+    3.15 V band 0 reaches 599.2 MHz (inside counter tolerance), so the VCTRL margin check is what catches it.
   - All six v13 10,000-bit runs used band 0 at TT. Source:
     `docs/reviews/evidence/v13_wired_verification/pll_ring_band0_and_vfloor_audit.json` and the Q&A §5.
-- **rf I/Q phase under max load (v11, v12).** In the max-load cases, `RAIL_rf_rx` drops 958 mV at the I filter and
-  790 mV at the Q filter (narrow, unstrapped trace), skewing I/Q phase by 16–24°. This affects normal RX as well as
-  the loopback. Plan for I/Q phase calibration at bring-up. Their v14 straps the rail and removes the skew.
+- **rf RX starves its own rail at default settings (v11, v12; highest-priority rf bring-up item).** `RAIL_rf_rx` is
+  one unstrapped 1 µm trace feeding the LNA, both mixers and both filters (86–143 Ω). With the on-chip LNA at full
+  bias (`lna.state=2`, `lna.bias.lo=0`, `rf_rx.tia_hib=1`, 37 mA demand), the rail collapses to 20–23 mA delivered
+  and RF-to-ADC gain drops by 40–44 dB (fork 2.405 GHz R5 transient on the as-routed rail). The on-chip LNA
+  path is effectively unusable at full bias. Bring-up order (fork Q&A 2026-12-19, §3.4):
+  1. External LNA on the carrier (B5): `lna.state=0`, `debug.rf_rx_bypass.lna=1`. Rail 11–13 mA, gain +25–28 dB.
+  2. `rf_rx.tia_hib=0` always.
+  3. If testing the on-chip LNA: `lna.bias.lo=1` (still 20–40° skew at 5 MHz; marginal).
+  4. Diagnostic lowest-skew mode: `debug.rf_bb_bypass.rxfilter=1` (1-pole), skew under 4° at all corners.
+  5. Slow dies: 3.50 V trim (also fixes the ADC at 40 MS/s).
+- **rf I/Q phase skew (v11, v12).** Droop is larger at the I filter, so I lags Q, growing with baseband frequency.
+  With the external LNA, at 5 MHz: +4° TT nominal, +9° TT max, +8–18° SS 3.15 V. Calibrate in two steps: raise
+  `bbfilter_q.trim.cut` from 8 to about 9–13 (about 5.6° per code at 5 MHz; lowering `cut_i` has only 8 codes of
+  range), then a 2×2 correction in the FPGA for the flat residual. There is no on-chip LO phase trim. Data:
+  `docs/reviews/evidence/provenance_v12_v13/v12_normal_rx_iq_skew_and_cal.json` (53 SPICE runs). Their v14 straps
+  the rail and removes both problems.
 - **CNV-09 at SS.** The SS 3.15 V / 85 °C failure is the ADC's self-timed SAR not finishing within a 40 MS/s
   cycle; it is not supply droop (it persists on their strapped-rail v14). It passes at 20 MS/s or at the 3.50 V
   slow-die trim (bring-up §6), so on a slow die run the loopback after trimming.
