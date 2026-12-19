@@ -1,0 +1,26 @@
+- [Transceiver full-scope tapeout](transceiver-full-scope-tapeout.md) — no scope cuts; risk-accepted, learning/fallback/debuggability-first tapeout
+- [Subagent concurrency limit](subagent-concurrency-limit.md) — cap lifted 2026-11-09; parallelize but obey [[shared-vm-memory-budget]]
+- [Companion chip idea](companion-chip-idea.md) — back-pocket PHY-processor companion; current target is typical FPGAs
+- [Keep it simple](keep-it-simple.md) — plain markdown, no generators/schemas for bookkeeping
+- [Shuttle date not my concern](shuttle-date-not-my-concern.md) — mid-Dec 2026 shuttle; user owns schedule, don't raise timing
+- [Per-chip supply trim](per-chip-supply-trim.md) — slow dies may run at raised supply (board trimmer+regulator); rule in MANDATE
+- [Pin assignment is mine](pin-assignment-is-mine.md) — user doesn't care which pad does what; decide bond map on technical merit
+- [No historical junk](no-historical-junk.md) — delete superseded files/docs, current-state docs, git is the archive
+- [Agent brief lessons](agent-brief-lessons.md) — point every transceiver agent at MANDATE 4a + machine/commit rules
+- [Baseline first](baseline-first.md) — finished-but-imperfect assembled design ASAP; baseline reached 2026-11-23; now fix pass, largest issues first
+- [ESD not maximum](esd-not-maximum.md) — basic handling-level ESD only; favour signal performance over ESD margin
+- [Plan layout before code](plan-layout-before-code.md) — connectivity matrix + placement drawing before floorplan code/routing
+- [Convergence process](convergence-process.md) — branch per agent, signoff.sh gate, freeze, 6-job cap, standing rulings
+- [Balance both chips](balance-both-chips.md) — keep pt_rf and pt_wired at comparable progress; dedicate effort to the laggard
+- [Bring-up only if it proves the chip](bringup-only-if-proves-chip.md) — pre-tapeout bring-up only as design evidence; backups = GitHub
+- [Deficiencies are pre-tapeout](deficiencies-are-pre-tapeout.md) — fix real defects before tapeout; defer only infeasible or no-effect items
+- [No lifetime requirement](no-lifetime-requirement.md) — viability only; no EM/TDDB lifetime margin, 22-32 C window; gate on function and prompt damage
+- [Wedge bonding](wedge-bonding.md) — design for Al wedge bonds: nothing but the pad metal under any pad opening
+- [Slow-die derating OK](slow-die-derating-ok.md) — slow dies may run derated (e.g. 2.4 Gb/s) if typical dies meet full rate
+- [Carrier fixed, test board free](carrier-fixed-testboard-free.md) — COB carrier + b2b connector fixed; board fixes go on the test board only
+- [Main only](main-only-branches.md) — work lands on main, releases are tags; no long-lived pushed branches
+- [No silent drift](no-silent-drift.md) — never weaken a requirement to pass; requirements ledger + full regression every candidate
+- [Coordinator worktree](coordinator-own-worktree.md) — commit my docs via /home/ubuntu/svalbard-coord; never autostash-pull the shared checkout
+- [pgrep watcher self-match](pgrep-watcher-self-match.md) — wait on a PID or use the [r]egex trick; pgrep -f matches its own loop
+- [Shared VM memory budget](shared-vm-memory-budget.md) — prlimit/--memory caps, >= 60 GB free to launch, 1 heavy job per coordinator; OOM rebooted the box 2026-12-06
+- [Fab Run #3](fab-run3-submitted.md) — chips in fab are 2AMLogic rf v12 + wired v13; record spec/fab-run3.md
