@@ -36,6 +36,8 @@ because they are strictly better and low risk. 2AMLogic's v14 (bigger changes) w
 | Routed DEFs, their errata and build records | `projects/programmable_transceiver_platform/integration/release/fab-run3/` |
 | Bring-up sequence (updated for these chips) | [`projects/programmable_transceiver_platform/spec/bring-up.md`](projects/programmable_transceiver_platform/spec/bring-up.md) |
 | Their four explanatory PDFs, and a script to check a returned stream | `docs/fab-run3/` |
+| 2AMLogic v14 (next-run candidate, not fabbed) | GitHub release [`v14-candidate`](https://github.com/baragona/svalbard/releases/tag/v14-candidate), tags `v14-candidate-{rf,wired}-src` |
+| Tool images (KLayout, Magic, ngspice signoff environment) | [`env/images/README.md`](env/images/README.md) |
 | Our v11 base: status, ECO, errata | [`projects/programmable_transceiver_platform/spec/v11-status.md`](projects/programmable_transceiver_platform/spec/v11-status.md), `scratch/v11/` |
 
 To look at their code: `git checkout fab-run3-fork-evidence` in a scratch worktree. Their bring-up tool is
