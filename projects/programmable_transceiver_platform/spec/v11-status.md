@@ -6,8 +6,8 @@ v11 is done. Both chips are released and published.
 
 | Chip | Release | GDS sha256 (prefix) | Release check |
 |---|---|---|---|
-| pt_wired | https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v11 | bfc44723 | `scratch/v11/release/verify-wired.txt` READY |
-| pt_rf | https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v11 | e13e3525 | `scratch/v11/release/verify-rf.txt` READY |
+| pt_wired | https://github.com/baragona/svalbard/releases/tag/pt_wired-v11 | bfc44723 | `scratch/v11/release/verify-wired.txt` READY |
+| pt_rf | https://github.com/baragona/svalbard/releases/tag/pt_rf-v11 | e13e3525 | `scratch/v11/release/verify-rf.txt` READY |
 
 The GDS files are only in the GitHub release assets; they are not in git. Both tags point at 7bbada15.
 

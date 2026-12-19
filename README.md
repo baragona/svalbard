@@ -9,8 +9,8 @@ GF180 source repository for the **programmable transceiver**: two chips,
 Start here: [`projects/programmable_transceiver_platform/README.md`](projects/programmable_transceiver_platform/README.md)
 (review state and mandate: `scratch/reviews/MANDATE.md`).
 
-Releases: each chip's ready-to-submit GDS, `ERRATA.md`, `LEDGER.md`, and sign-off provenance are published as GitHub releases tagged
-`pt_<chip>-v<N>` (latest published: [`pt_rf-v4`](https://github.com/deepai-org/svalbard/releases/tag/pt_rf-v4), [`pt_wired-v4`](https://github.com/deepai-org/svalbard/releases/tag/pt_wired-v4)).
+Releases: each chip's GDS, `ERRATA.md`, `LEDGER.md` and sign-off provenance are GitHub releases tagged
+`pt_<chip>-v<N>`. The fabbed GDS are in release [`fab-run3`](https://github.com/baragona/svalbard/releases/tag/fab-run3).
 
 ## Repository map
 

@@ -6,7 +6,7 @@ FROM ghcr.io/librelane/librelane@sha256:d8f3de6a4b0563d8632ce317a84fdc5a88f3cad1
 
 LABEL org.opencontainers.image.title="SVALBARD LibreLane GF180 core canary"
 LABEL org.opencontainers.image.description="Public GF180 snapshot plus a narrow LibreLane 3 compatibility overlay; not a fabrication-qualified PDK"
-LABEL org.opencontainers.image.source="https://github.com/deepai-org/svalbard"
+LABEL org.opencontainers.image.source="https://github.com/baragona/svalbard"
 LABEL org.svalbard.scope="generic-core-canary-only"
 LABEL org.svalbard.pdk.ciel-revision="f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
 
