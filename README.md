@@ -1,5 +1,8 @@
 # SVALBARD
 
+> **Chips are in fabrication (wafer.space Run #3, submitted 2026-12-17).** When silicon arrives, start with
+> [`CHIPS-IN-FAB.md`](CHIPS-IN-FAB.md).
+
 GF180 source repository for the **programmable transceiver**: two chips,
 `pt_rf` and `pt_wired`.
 
